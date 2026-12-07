@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kekeu Delux · Auge Digital</title>
+  <meta name="description" content="Kekeu Delux, CEO & Fundador da Auge Digital. Identidade visual, motion design, branding e inteligência artificial para empresas, artistas e empreendedores." />
+  <meta name="theme-color" content="#040605" />
+  <meta property="og:title" content="Kekeu Delux · Auge Digital" />
+  <meta property="og:description" content="Identidade visual, branding, motion e IA para levar sua marca ao auge." />
+  <meta property="og:image" content="assets/logo-auge.png" />
+  <link rel="icon" href="assets/logo-auge.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Filtro que transforma a logo (branca sobre fundo escuro) em logo com fundo transparente -->
+  <svg class="sr-svg" aria-hidden="true" width="0" height="0">
+    <filter id="lumaKey" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.2126 0.7152 0.0722 0 0" />
+      <feComponentTransfer><feFuncA type="linear" slope="1.6" intercept="-0.42" /></feComponentTransfer>
+    </filter>
+  </svg>
+
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a href="#inicio" class="nav__brand" aria-label="Auge Digital — início">
+      <span class="logo-crop"><img src="assets/logo-auge.png" alt="Auge Digital" /></span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Principal">
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+      <a class="btn btn--sm" data-wa="contato" href="#contato">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+        WhatsApp
+      </a>
+    </nav>
+    <button class="nav__burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+  </header>
+
+  <!-- ícones -->
+  <svg class="sr-svg" aria-hidden="true" width="0" height="0">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M3.6 20.4l1.2-4.3A8.6 8.6 0 1 1 8 19.3z"/><path fill="currentColor" d="M9.1 7.6c.3-.1.6 0 .7.3l.8 1.8c.1.3 0 .5-.1.7l-.6.7c.6 1.2 1.6 2.2 2.9 2.9l.7-.6c.2-.2.5-.2.7-.1l1.8.8c.3.1.4.4.3.7-.3 1-1.2 1.6-2.2 1.5-3.2-.4-5.9-3.1-6.3-6.3-.1-1 .5-1.9 1.3-2.4z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 19L19 5M9 5h10v10"/></symbol>
+  </svg>
+
+  <main>
+    <!-- INTRO: logo gigante que desfoca ao rolar -->
+    <section class="intro" id="topo" aria-label="Auge Digital">
+      <div class="intro__bgfx"><div class="intro__glow"></div><div class="intro__grid"></div></div>
+      <div class="intro__logo">
+        <div class="intro__logo-inner">
+          <span class="logo-crop logo-crop--big"><img src="assets/logo-auge.png" alt="Auge Digital" /></span>
+        </div>
+      </div>
+      <div class="intro__ui">
+        <p class="intro__tag">Kekeu Delux <i></i> CEO &amp; Fundador</p>
+        <div class="intro__hint" aria-hidden="true"><span>Role para entrar</span><b></b></div>
+      </div>
+    </section>
+
+    <!-- HERO / CAPTURA -->
+    <section class="hero" id="inicio">
+      <div class="hero__bg" aria-hidden="true">
+        <img src="assets/kekeu-perfil.webp" alt="" />
+      </div>
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <span class="pill" data-reveal><b></b> Auge Digital · desde 2018</span>
+          <h1 class="hero__title" data-split>Sua marca no <em>auge</em> do digital.</h1>
+          <p class="hero__lead" data-reveal>Identidade visual, motion design, branding e <strong>inteligência artificial</strong> para empresas, artistas e empreendedores que querem ser lembrados.</p>
+          <div class="cta-group" data-reveal-group>
+            <a class="btn" data-wa="identidade" href="#contato">Identidade visual <svg class="ico" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" data-wa="contato" href="#contato">Contato <svg class="ico" viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
+            <a class="btn btn--outline" data-wa="mentoria" href="#contato">Como aprender IA · Mentoria <svg class="ico" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          </div>
+          <p class="hero__note" data-reveal>Atendimento direto pelo WhatsApp <span data-wa-number>—</span></p>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__ring" aria-hidden="true"></div>
+          <figure class="hero__photo">
+            <img src="assets/kekeu-perfil.webp" alt="Retrato de Kekeu Delux de perfil, de óculos escuros e gola alta preta" />
+            <span class="scan" aria-hidden="true"></span>
+          </figure>
+          <div class="float-card float-card--a" data-depth="1.2">
+            <span class="float-card__app"><svg class="ico" viewBox="0 0 24 24"><use href="#i-wa"/></svg> WhatsApp · agora</span>
+            <strong>Nova mensagem</strong>
+            <small>“Quero uma identidade visual pra minha marca!”</small>
+          </div>
+          <div class="float-card float-card--b" data-depth="-0.8">
+            <strong class="big">11+</strong>
+            <small>anos criando no mercado digital</small>
+          </div>
+          <div class="float-card float-card--c" data-depth="0.6">
+            <span class="dot"></span><small>Design · Motion · Branding · IA</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIXA -->
+    <section class="band" aria-label="Destaque">
+      <div class="container band__inner">
+        <p class="band__text" data-reveal>Criatividade, inovação e tecnologia para <strong>levar a sua marca ao próximo nível.</strong></p>
+        <a class="band__phone" data-wa="contato" href="#contato">
+          <small>Fale agora comigo</small>
+          <span data-wa-number>—</span>
+        </a>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Identidade visual</span><i>✦</i><span>Motion design</span><i>✦</i><span>Branding</span><i>✦</i><span>Inteligência artificial</span><i>✦</i><span>Marketing</span><i>✦</i><span>Tecnologia</span><i>✦</i>
+          <span>Identidade visual</span><i>✦</i><span>Motion design</span><i>✦</i><span>Branding</span><i>✦</i><span>Inteligência artificial</span><i>✦</i><span>Marketing</span><i>✦</i><span>Tecnologia</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="services" id="servicos">
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow" data-reveal>Serviços</span>
+          <h2 data-split>O que eu posso <em>fazer por você</em></h2>
+          <p data-reveal>Escolha o caminho e fale direto comigo no WhatsApp. Sem formulário, sem espera.</p>
+        </header>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card__glow" aria-hidden="true"></div>
+            <span class="card__num">01</span>
+            <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 7v34M7 24h34" stroke="currentColor" stroke-width="2" opacity=".4"/><rect x="15" y="15" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <h3>Identidade visual</h3>
+            <p>Logo, paleta, tipografia e todo o sistema visual que faz sua marca ser reconhecida em qualquer tela.</p>
+            <ul><li>Logotipo &amp; branding</li><li>Manual de marca</li><li>Social media &amp; motion</li></ul>
+            <a class="btn btn--block" data-wa="identidade" href="#contato">Identidade visual <svg class="ico" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card card--featured">
+            <div class="card__glow" aria-hidden="true"></div>
+            <span class="card__badge">Novo</span>
+            <span class="card__num">02</span>
+            <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 29l3-10h4l3 10M20.5 25h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <h3>Como aprender IA · Mentoria</h3>
+            <p>Aprenda a usar inteligência artificial na prática para criar, produzir mais e abrir novas oportunidades no digital.</p>
+            <ul><li>Ferramentas de IA do zero</li><li>Criação de imagens, vídeo e texto</li><li>Acompanhamento direto comigo</li></ul>
+            <a class="btn btn--block" data-wa="mentoria" href="#contato">Como aprender IA · Mentoria <svg class="ico" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card">
+            <div class="card__glow" aria-hidden="true"></div>
+            <span class="card__num">03</span>
+            <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34l10-10 7 7 15-15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 16h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 41h32" stroke="currentColor" stroke-width="2" opacity=".4"/></svg>
+            <h3>Soluções digitais</h3>
+            <p>Projetos sob medida em design, motion, marketing e tecnologia para empresas, artistas e influenciadores.</p>
+            <ul><li>Campanhas &amp; lançamentos</li><li>Conteúdo para artistas</li><li>Estratégia e tecnologia</li></ul>
+            <a class="btn btn--block btn--ghost" data-wa="contato" href="#contato">Contato <svg class="ico" viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE / BIOGRAFIA -->
+    <section class="about" id="sobre">
+      <div class="about__bgword" aria-hidden="true">KEKEU</div>
+      <div class="container about__inner">
+        <figure class="about__photo">
+          <div class="about__photo-clip">
+            <img src="assets/kekeu-estudio.webp" alt="Kekeu Delux sentado em estúdio fotográfico, de camisa preta e mãos entrelaçadas" />
+          </div>
+          <figcaption><span class="dot"></span> Jacobina · Bahia</figcaption>
+        </figure>
+
+        <div class="about__text">
+          <span class="eyebrow" data-reveal>Quem sou eu</span>
+          <h2 data-split>Kekeu Delux <em>CEO &amp; Fundador</em> da Auge Digital</h2>
+          <p data-reveal>Natural de Nordestina, Bahia, <strong>Kekeu Delux, 26 anos</strong>, é empresário, designer gráfico e especialista em soluções digitais, com mais de <strong>11 anos de experiência</strong> no mercado.</p>
+          <p data-reveal>Em <strong>2018</strong>, fundou a Auge Digital, empresa focada em criatividade, inovação, tecnologia e desenvolvimento de soluções estratégicas para empresas, artistas e empreendedores.</p>
+          <p data-reveal>Ao longo de sua trajetória profissional, desenvolveu projetos e trabalhos para grandes artistas e influenciadores digitais, consolidando sua experiência no mercado artístico e do entretenimento:</p>
+          <ul class="chips" data-reveal-group>
+            <li>Cristian Bell</li><li>Alê Oliveira</li><li>Belle Daltro</li><li>Theuzinho</li><li>Sheuba Matos</li>
+          </ul>
+          <p data-reveal>Sempre conectado às transformações do universo digital, vem se especializando em design gráfico, motion design, branding, marketing, tecnologia e inteligência artificial, utilizando ferramentas inovadoras para elevar a qualidade de suas produções.</p>
+          <p data-reveal>Atualmente, atua em Jacobina, Bahia, e tem como propósito compartilhar seus conhecimentos, <strong>democratizar o acesso à inteligência artificial</strong> e capacitar pessoas e empresas a explorarem novas oportunidades no mercado digital.</p>
+          <p data-reveal>Sua trajetória é marcada pelo empreendedorismo, pela criatividade e pela busca constante por inovação.</p>
+
+          <dl class="stats" data-reveal-group>
+            <div><dt><span data-count="11">0</span>+</dt><dd>anos de experiência</dd></div>
+            <div><dt><span data-count="2018" data-from="2000">2000</span></dt><dd>fundação da Auge Digital</dd></div>
+            <div><dt><span data-count="26">0</span></dt><dd>anos de idade</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- CITAÇÃO -->
+    <section class="quote" aria-label="Citação">
+      <div class="container">
+        <blockquote>
+          <p class="quote__text">“O futuro pertence àqueles que aprendem, inovam e transformam conhecimento em oportunidades.”</p>
+          <footer>— Kekeu Delux</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- CTA FINAL / CONTATO -->
+    <section class="final" id="contato">
+      <div class="final__glow" aria-hidden="true"></div>
+      <div class="container final__inner">
+        <h2 class="final__title" data-split>Dê o primeiro passo rumo ao <em>auge</em>.</h2>
+        <div class="final__side">
+          <p data-reveal>Escolha um botão e fale comigo agora no WhatsApp:</p>
+          <a class="final__number" data-wa="contato" href="#contato" data-reveal><span data-wa-number>—</span></a>
+          <div class="cta-group cta-group--stack" data-reveal-group>
+            <a class="btn" data-wa="identidade" href="#contato">Identidade visual <svg class="ico" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" data-wa="contato" href="#contato">Contato <svg class="ico" viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
+            <a class="btn btn--outline" data-wa="mentoria" href="#contato">Como aprender IA · Mentoria <svg class="ico" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="logo-crop"><img src="assets/logo-auge.png" alt="Auge Digital" /></span>
+      <p>© <span id="year">2026</span> Auge Digital · Kekeu Delux · Jacobina, Bahia</p>
+      <a href="#topo" class="footer__top">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <a class="wa-float" data-wa="contato" href="#contato" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
