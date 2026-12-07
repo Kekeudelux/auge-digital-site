@@ -253,6 +253,42 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; m
 .card--featured { background: linear-gradient(180deg, rgba(10, 70, 34, 0.95), rgba(6, 18, 11, 0.98)) padding-box, linear-gradient(160deg, var(--green), rgba(34, 224, 110, 0.2) 50%, var(--green)) border-box; }
 .card__badge { position: absolute; top: 22px; right: 86px; padding: 5px 10px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; background: var(--green); color: #02160a; }
 
+/* ---------- CENA 3D (fundo) ---------- */
+.webgl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.container, .intro__logo, .intro__ui { position: relative; z-index: 2; }
+.intro__ui { position: absolute; }
+.band { z-index: 3; }
+.wa-float { z-index: 85; }
+
+/* ---------- PORTFÓLIO ---------- */
+.portfolio { position: relative; min-height: 100vh; min-height: 100svh; padding: clamp(80px, 9vw, 110px) 0 60px; overflow: hidden; display: flex; flex-direction: column; justify-content: center;
+  background: radial-gradient(60% 50% at 50% 60%, rgba(12, 154, 66, 0.14), transparent 70%), var(--bg); border-top: 1px solid var(--line); }
+.portfolio .section-head { margin-bottom: clamp(20px, 3vw, 40px); }
+.carousel {
+  --w: clamp(220px, 24vw, 340px);
+  --h: calc(var(--w) * 0.78);
+  --radius: calc(var(--w) * 2.05);
+  position: relative; z-index: 2; height: calc(var(--h) + 60px); perspective: 1600px; perspective-origin: 50% 40%;
+  display: grid; place-items: center;
+}
+.carousel__ring { position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d; transform: translateZ(calc(var(--radius) * -1)); will-change: transform; }
+.pcard {
+  position: absolute; inset: 0; border-radius: 20px; overflow: hidden; display: block;
+  transform: rotateY(calc(360deg / var(--n) * var(--i))) translateZ(var(--radius));
+  background: #0a120d; box-shadow: 0 0 0 1px rgba(34, 224, 110, 0.35), 0 30px 60px -25px rgba(0, 0, 0, 0.9);
+  transition: box-shadow 0.4s var(--ease);
+}
+.pcard:hover { box-shadow: 0 0 0 1px var(--green), 0 0 40px -6px var(--green-glow); }
+.pcard > img { width: 100%; height: 100%; object-fit: cover; }
+.pcard__ph { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 14px;
+  background: radial-gradient(120% 80% at 0% 0%, rgba(34, 224, 110, 0.35), transparent 60%), radial-gradient(90% 70% at 100% 100%, rgba(12, 154, 66, 0.45), transparent 60%), #050a07; }
+.pcard__ph .logo-crop { width: 60%; opacity: 0.9; }
+.pcard__ph b { font-family: var(--display); font-size: 44px; font-weight: 900; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5); }
+.pcard__meta { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 2px; padding: 40px 16px 16px; background: linear-gradient(0deg, rgba(2, 8, 4, 0.95), transparent); }
+.pcard__meta small { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--green); font-weight: 700; }
+.pcard__meta strong { font-family: var(--display); font-size: 15px; line-height: 1.2; }
+.portfolio__cta { display: flex; justify-content: center; margin-top: 10px; }
+
 /* ---------- SOBRE ---------- */
 .about { position: relative; padding: clamp(90px, 12vw, 160px) 0; overflow: hidden; border-top: 1px solid var(--line); }
 .about__bgword { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); font-family: var(--display); font-weight: 900; font-size: 26vw; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.05); white-space: nowrap; pointer-events: none; }

@@ -27,6 +27,7 @@
   <div class="progress" aria-hidden="true"><span></span></div>
   <div class="noise" aria-hidden="true"></div>
   <div class="cursor" aria-hidden="true"></div>
+  <canvas class="webgl" id="webgl" aria-hidden="true"></canvas>
 
   <!-- NAV -->
   <header class="nav" id="nav">
@@ -36,6 +37,7 @@
     <nav class="nav__links" id="navLinks" aria-label="Principal">
       <a href="#inicio">Início</a>
       <a href="#servicos">Serviços</a>
+      <a href="#portfolio">Portfólio</a>
       <a href="#sobre">Sobre</a>
       <a href="#contato">Contato</a>
       <a class="btn btn--sm" data-wa="contato" href="#contato">
@@ -168,6 +170,23 @@
       </div>
     </section>
 
+    <!-- PORTFÓLIO -->
+    <section class="portfolio" id="portfolio">
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow" data-reveal>Portfólio</span>
+          <h2 data-split>Projetos que colocam <em>marcas no auge</em></h2>
+          <p data-reveal>Role para girar a galeria. Clique em um projeto para ver completo no Behance.</p>
+        </header>
+      </div>
+      <div class="carousel" aria-label="Galeria de projetos">
+        <div class="carousel__ring" id="ring"></div>
+      </div>
+      <div class="container portfolio__cta" data-reveal>
+        <a class="btn" data-behance href="https://www.behance.net/" target="_blank" rel="noopener">Ver portfólio completo no Behance <svg class="ico" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      </div>
+    </section>
+
     <!-- SOBRE / BIOGRAFIA -->
     <section class="about" id="sobre">
       <div class="about__bgword" aria-hidden="true">KEKEU</div>
@@ -233,6 +252,7 @@
     <div class="container footer__inner">
       <span class="logo-crop"><img src="assets/logo-auge.png" alt="Auge Digital" /></span>
       <p>© <span id="year">2026</span> Auge Digital · Kekeu Delux · Jacobina, Bahia</p>
+      <a data-behance href="https://www.behance.net/" target="_blank" rel="noopener" class="footer__top">Behance ↗</a>
       <a href="#topo" class="footer__top">Voltar ao topo ↑</a>
     </div>
   </footer>
@@ -245,6 +265,9 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="js/portfolio.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/scene3d.js"></script>
 </body>
 </html>

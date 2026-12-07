@@ -27,6 +27,27 @@ document.querySelectorAll('[data-wa]').forEach((a) => {
 document.querySelectorAll('[data-wa-number]').forEach((el) => (el.textContent = formatPhone(WHATSAPP_NUMBER)));
 document.getElementById('year').textContent = new Date().getFullYear();
 
+/* ---------- Portfólio (dados em js/portfolio.js) ---------- */
+const BEHANCE = window.BEHANCE_URL || 'https://www.behance.net/';
+document.querySelectorAll('[data-behance]').forEach((a) => (a.href = BEHANCE));
+const ring = document.getElementById('ring');
+const projects = (window.PORTFOLIO || []).slice(0, 12);
+projects.forEach((p, i) => {
+  const a = document.createElement('a');
+  a.className = 'pcard';
+  a.href = p.url || BEHANCE;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.style.setProperty('--i', i);
+  a.innerHTML = (p.img
+    ? `<img src="${p.img}" alt="${p.title}" loading="lazy" />`
+    : `<span class="pcard__ph" aria-hidden="true"><span class="logo-crop"><img src="assets/logo-auge.png" alt="" /></span><b>${String(i + 1).padStart(2, '0')}</b></span>`) +
+    `<span class="pcard__meta"><small>${p.tag || ''}</small><strong>${p.title}</strong></span>`;
+  a.setAttribute('aria-label', `${p.title} — ver no Behance`);
+  ring.appendChild(a);
+});
+ring.style.setProperty('--n', projects.length);
+
 /* ---------- Menu mobile ---------- */
 const nav = document.getElementById('nav');
 const burger = document.getElementById('burger');
@@ -85,7 +106,7 @@ document.querySelectorAll('#navLinks a').forEach((a) =>
     },
   });
   // link ativo
-  ['inicio', 'servicos', 'sobre', 'contato'].forEach((id) => {
+  ['inicio', 'servicos', 'portfolio', 'sobre', 'contato'].forEach((id) => {
     const link = document.querySelector(`.nav__links a[href="#${id}"]`);
     ScrollTrigger.create({
       trigger: '#' + id, start: 'top 50%', end: 'bottom 50%',
@@ -195,6 +216,28 @@ document.querySelectorAll('#navLinks a').forEach((a) =>
       });
       card.addEventListener('pointerleave', () => { rx(0); ry(0); });
     });
+  }
+
+  /* ---- Portfólio: carrossel 3D que gira com a rolagem ---- */
+  const cards = gsap.utils.toArray('.pcard');
+  if (cards.length) {
+    const step = 360 / cards.length;
+    const state = { rot: 0, drift: 0 };
+    const paint = () => {
+      const r = state.rot + state.drift;
+      ring.style.transform = `translateZ(calc(var(--radius) * -1)) rotateY(${-r}deg)`;
+      cards.forEach((c, i) => {
+        let d = (((i * step - r) % 360) + 540) % 360 - 180; // -180..180, 0 = de frente
+        const f = 1 - Math.min(Math.abs(d) / 180, 1);
+        c.style.opacity = 0.25 + f * 0.75;
+        c.style.filter = `brightness(${0.45 + f * 0.6}) blur(${(1 - f) * 2}px)`;
+        c.style.zIndex = Math.round(f * 100);
+      });
+    };
+    gsap.to(state, { rot: 360 - step, ease: 'none', onUpdate: paint, scrollTrigger: { trigger: '.portfolio', start: 'top top', end: '+=160%', pin: true, scrub: 1, anticipatePin: 1 } });
+    gsap.to(state, { drift: 8, duration: 4, ease: 'sine.inOut', yoyo: true, repeat: -1, onUpdate: paint });
+    gsap.from('.carousel', { rotateX: 40, scale: 0.7, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.portfolio', start: 'top 70%' } });
+    paint();
   }
 
   /* ---- Sobre ---- */
