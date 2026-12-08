@@ -106,7 +106,7 @@ document.querySelectorAll('#navLinks a').forEach((a) =>
     },
   });
   // link ativo
-  ['inicio', 'servicos', 'portfolio', 'sobre', 'contato'].forEach((id) => {
+  ['inicio', 'servicos', 'portfolio', 'ia', 'sobre', 'contato'].forEach((id) => {
     const link = document.querySelector(`.nav__links a[href="#${id}"]`);
     ScrollTrigger.create({
       trigger: '#' + id, start: 'top 50%', end: 'bottom 50%',

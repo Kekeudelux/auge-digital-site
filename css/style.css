@@ -289,6 +289,11 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; m
 .pcard__meta strong { font-family: var(--display); font-size: 15px; line-height: 1.2; }
 .portfolio__cta { display: flex; justify-content: center; margin-top: 10px; }
 
+/* ---------- GERAÇÃO COM IA ---------- */
+.ai-gen { position: relative; padding: clamp(90px, 12vw, 160px) 0; border-top: 1px solid var(--line); background: radial-gradient(50% 60% at 50% 50%, rgba(12, 154, 66, 0.12), transparent 70%), var(--bg); }
+.ai-gen .section-head { margin-bottom: clamp(28px, 4vw, 44px); }
+.ai-gen__cta { display: flex; justify-content: center; }
+
 /* ---------- SOBRE ---------- */
 .about { position: relative; padding: clamp(90px, 12vw, 160px) 0; overflow: hidden; border-top: 1px solid var(--line); }
 .about__bgword { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); font-family: var(--display); font-weight: 900; font-size: 26vw; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.05); white-space: nowrap; pointer-events: none; }
