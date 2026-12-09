@@ -176,7 +176,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; m
 .hero__title { margin: 26px 0 22px; font-size: clamp(40px, 6.2vw, 86px); font-weight: 800; line-height: 1; letter-spacing: -0.035em; }
 .hero__title em { color: var(--green); text-shadow: 0 0 40px rgba(34, 224, 110, 0.45); }
 .hero__lead { max-width: 520px; margin: 0 0 34px; font-size: clamp(16px, 1.35vw, 19px); color: #b9c4be; }
-.cta-group { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero__note { margin: 22px 0 0; font-size: 13px; color: var(--muted); }
 .hero__note span { color: var(--ink); font-weight: 700; white-space: nowrap; }
 
@@ -242,16 +241,30 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; m
 .card:hover { box-shadow: 0 30px 70px -30px rgba(34, 224, 110, 0.45); }
 .card__glow { position: absolute; z-index: -1; width: 380px; height: 380px; border-radius: 50%; left: var(--mx, 50%); top: var(--my, 0%); transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(34, 224, 110, 0.22), transparent 60%); opacity: 0.6; transition: opacity 0.4s; pointer-events: none; }
 .card:hover .card__glow { opacity: 1; }
-.card__num { font-family: var(--display); font-size: 64px; font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(34, 224, 110, 0.55); }
-.card__icon { width: 46px; height: 46px; color: var(--green); position: absolute; top: 34px; right: 26px; }
 .card h3 { font-size: 21px; line-height: 1.2; margin-top: 8px; }
 .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
-.card ul { list-style: none; margin: 4px 0 14px; padding: 0; display: grid; gap: 8px; font-size: 14.5px; }
-.card li { display: flex; align-items: center; gap: 10px; }
-.card li::before { content: ""; width: 14px; height: 14px; flex: none; border-radius: 4px; background: rgba(34, 224, 110, 0.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.2 2.2 4.8-4.8' fill='none' stroke='%2322e06e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
-.card .btn { margin-top: auto; }
-.card--featured { background: linear-gradient(180deg, rgba(10, 70, 34, 0.95), rgba(6, 18, 11, 0.98)) padding-box, linear-gradient(160deg, var(--green), rgba(34, 224, 110, 0.2) 50%, var(--green)) border-box; }
-.card__badge { position: absolute; top: 22px; right: 86px; padding: 5px 10px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; background: var(--green); color: #02160a; }
+
+/* ---------- BOTÕES COM IMAGEM ---------- */
+/* grandes (seção Serviços) */
+.tile { padding: 0; gap: 0; }
+.tile__img { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
+.tile__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+.tile:hover .tile__img img { transform: scale(1.05); }
+.tile__body { position: relative; isolation: isolate; overflow: hidden; flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 24px; }
+.tile h3 { margin: 0; }
+.tile__go { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 10px; font-weight: 800; font-size: 15px; color: var(--green); }
+.tile__go .ico { transition: transform 0.4s var(--ease); }
+.tile:hover .tile__go .ico { transform: translate(2px, -2px); }
+/* compactos (topo e contato) */
+.minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 560px; }
+.mini {
+  display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 6px 12px 6px 6px; border-radius: 16px;
+  font-weight: 700; font-size: 15px; line-height: 1.2; color: var(--ink);
+  background: rgba(14, 22, 17, 0.82); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13);
+  transition: background-color 0.3s, box-shadow 0.4s var(--ease);
+}
+.mini img { width: 56px; height: 56px; flex: none; border-radius: 11px; object-fit: cover; }
+.mini:hover { background: rgba(16, 48, 28, 0.92); box-shadow: inset 0 0 0 1px var(--green), 0 14px 30px -14px var(--green-glow); }
 
 /* ---------- CENA 3D (fundo) ---------- */
 .webgl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
@@ -330,7 +343,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; m
 .final__side p { margin: 0; color: var(--muted); }
 .final__number { font-family: var(--display); font-size: clamp(24px, 2.6vw, 34px); font-weight: 800; color: var(--ink); white-space: nowrap; transition: color 0.3s; }
 .final__number:hover { color: var(--green); }
-.cta-group--stack { display: grid; }
 
 /* ---------- FOOTER ---------- */
 .footer { border-top: 1px solid var(--line); padding: 30px 0 40px; }
@@ -366,7 +378,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; m
   .hero { padding-top: 110px; }
   .hero__inner { grid-template-columns: 1fr; }
   .hero__visual { justify-self: center; max-width: 440px; margin-top: 10px; }
-  .cards { grid-template-columns: 1fr; max-width: 540px; margin: 0 auto; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about__inner { grid-template-columns: 1fr; }
   .about__photo { position: relative; top: 0; max-width: 460px; }
   .final__inner { grid-template-columns: 1fr; }
@@ -375,7 +387,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; m
 }
 @media (max-width: 600px) {
   body { font-size: 16px; }
-  .cta-group { display: grid; }
   .btn { width: 100%; }
   .nav__links .btn { width: auto; }
   .float-card { max-width: 200px; padding: 11px 13px; }
@@ -384,7 +395,15 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; m
   .float-card--b .big { font-size: 26px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stats div:last-child { grid-column: span 2; }
-  .card__badge { right: 80px; }
+  .cards { gap: 12px; }
+  .card { border-radius: 20px; }
+  .tile__body { padding: 14px 14px 16px; gap: 6px; }
+  .tile h3 { font-size: 14px; }
+  .tile p { display: none; }
+  .tile__go { font-size: 13px; gap: 6px; }
+  .minis { gap: 8px; }
+  .mini { gap: 10px; min-height: 60px; font-size: 14px; }
+  .mini img { width: 48px; height: 48px; }
   .intro__tag { letter-spacing: 0.25em; }
   .wa-float { width: 54px; height: 54px; right: 16px; bottom: 16px; }
 }

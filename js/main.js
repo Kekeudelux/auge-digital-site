@@ -8,6 +8,7 @@ const WHATSAPP_NUMBER = '5574988711490';
 const WA_MESSAGES = {
   identidade: 'Olá, Kekeu! Vim pelo site e quero uma IDENTIDADE VISUAL para minha marca.',
   contato: 'Olá, Kekeu! Vim pelo site da Auge Digital e gostaria de falar com você.',
+  landing: 'Olá, Kekeu! Vim pelo site e quero uma LANDING PAGE para o meu negócio.',
   mentoria: 'Olá, Kekeu! Quero saber mais sobre a mentoria COMO APRENDER IA.',
 };
 
