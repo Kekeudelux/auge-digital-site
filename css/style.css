@@ -255,8 +255,14 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; m
 .tile__go { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 10px; font-weight: 800; font-size: 15px; color: var(--green); }
 .tile__go .ico { transition: transform 0.4s var(--ease); }
 .tile:hover .tile__go .ico { transform: translate(2px, -2px); }
+/* 5 cards: a segunda linha (2 cards) fica centralizada */
+.cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.cards .card { grid-column: span 2; }
+.cards .card:nth-child(4) { grid-column: 2 / span 2; }
 /* compactos (topo e contato) */
 .minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 560px; }
+/* 5 itens: o último ocupa a linha inteira */
+.mini:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .mini {
   display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 6px 12px 6px 6px; border-radius: 16px;
   font-weight: 700; font-size: 15px; line-height: 1.2; color: var(--ink);
@@ -379,6 +385,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; m
   .hero__inner { grid-template-columns: 1fr; }
   .hero__visual { justify-self: center; max-width: 440px; margin-top: 10px; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards .card, .cards .card:nth-child(4) { grid-column: auto; }
+  .cards .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .card:last-child:nth-child(odd) .tile__img { aspect-ratio: 2 / 1; }
+  .card:last-child:nth-child(odd) .tile__img img { object-position: top; }
   .about__inner { grid-template-columns: 1fr; }
   .about__photo { position: relative; top: 0; max-width: 460px; }
   .final__inner { grid-template-columns: 1fr; }
