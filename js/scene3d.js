@@ -57,11 +57,11 @@
   {
     const g = new THREE.Group();
     [2.4, 1.9, 1.4].forEach((r, i) => {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.03, 8, 120), new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.55 - i * 0.1, blending: add, depthWrite: false }));
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.03, 8, 120), new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.22 - i * 0.04, blending: add, depthWrite: false }));
       ring.name = 'ring' + i;
       g.add(ring);
     });
-    g.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.6, 0), lineMat(0.7)));
+    g.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.6, 0), lineMat(0.15)));
     actor('servicos', g);
   }
   // PORTFÓLIO — grade ondulada (piso digital)

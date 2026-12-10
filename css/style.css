@@ -166,6 +166,20 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; m
 .intro__hint b::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--green); animation: wheel 1.8s var(--ease) infinite; }
 @keyframes wheel { 0% { opacity: 0; transform: translateY(-4px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
 
+/* jornada 3D: escritório, gabinete, processador */
+.intro__trip { position: absolute; inset: 0; width: 100%; height: 100%; display: none; opacity: 0.55; }
+.intro__skip {
+  position: absolute; z-index: 3; left: var(--gutter); bottom: 30px; padding: 12px 0; font-size: 14px; font-weight: 600; color: var(--ink);
+  text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 5px; text-shadow: 0 1px 8px #000;
+}
+.has-trip .intro { z-index: 5; }
+.has-trip .intro__trip { display: block; transform: scale(1.04); }
+.has-trip .intro__grid { display: none; }
+.has-trip .intro__glow { opacity: 0.55; }
+.has-trip .intro.is-through { pointer-events: none; visibility: hidden; }
+/* os serviços esperam atrás da cena: ela some e os botões já estão na tela */
+.has-trip .services { margin-top: -100vh; margin-top: -100svh; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
+
 /* ---------- HERO ---------- */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 130px 0 90px; overflow: hidden; background: radial-gradient(70% 60% at 85% 40%, rgba(12, 154, 66, 0.16), transparent 70%), var(--bg); }
 .hero__bg { position: absolute; inset: 0; pointer-events: none; opacity: 0.09; }
@@ -226,9 +240,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; m
 .marquee__track span:nth-of-type(even) { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6); color: transparent; }
 
 /* ---------- SERVIÇOS ---------- */
-.services { position: relative; padding: clamp(90px, 12vw, 160px) 0; background: radial-gradient(50% 50% at 50% 0%, rgba(12, 154, 66, 0.12), transparent 70%), var(--bg); }
+.services { position: relative; padding: clamp(84px, 7vw, 110px) 0 clamp(50px, 5vw, 80px); background: radial-gradient(50% 50% at 50% 0%, rgba(12, 154, 66, 0.12), transparent 70%), var(--bg); }
 .section-head { max-width: 720px; margin: 0 auto clamp(46px, 6vw, 80px); text-align: center; display: grid; justify-items: center; gap: 18px; }
 .section-head h2 { font-size: clamp(32px, 4.6vw, 62px); }
+.services .section-head { max-width: 1000px; margin-bottom: clamp(24px, 2.6vw, 42px); gap: 12px; }
+.services .section-head p { max-width: 640px; }
+.services .section-head h2 { font-size: clamp(28px, 3.6vw, 50px); }
 .section-head p { margin: 0; color: var(--muted); max-width: 520px; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; perspective: 1200px; }
 .card {
@@ -244,32 +261,29 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; m
 .card h3 { font-size: 21px; line-height: 1.2; margin-top: 8px; }
 .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
 
-/* ---------- BOTÕES COM IMAGEM ---------- */
-/* grandes (seção Serviços) */
-.tile { padding: 0; gap: 0; }
-.tile__img { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
-.tile__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
-.tile:hover .tile__img img { transform: scale(1.05); }
-.tile__body { position: relative; isolation: isolate; overflow: hidden; flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 24px; }
-.tile h3 { margin: 0; }
-.tile__go { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 10px; font-weight: 800; font-size: 15px; color: var(--green); }
-.tile__go .ico { transition: transform 0.4s var(--ease); }
-.tile:hover .tile__go .ico { transform: translate(2px, -2px); }
-/* 5 cards: a segunda linha (2 cards) fica centralizada */
-.cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.cards .card { grid-column: span 2; }
-.cards .card:nth-child(4) { grid-column: 2 / span 2; }
+/* ---------- BOTÕES DE ORÇAMENTO ---------- */
+/* 7 cards: 4 em cima, 3 centralizados embaixo */
+.cards { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 18px; }
+.cards .card { grid-column: span 2; padding: 24px 22px 20px; gap: 10px; border-radius: 22px; }
+.cards .card:nth-child(5) { grid-column: 2 / span 2; }
+.card h3 { margin: 0; font-size: 18px; }
+.card p { font-size: 14.5px; line-height: 1.5; }
+.card__go { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; color: var(--green); line-height: 1.25; }
+.card__go > .ico { width: 26px; height: 26px; transition: transform 0.4s var(--ease); }
+.card:hover .card__go > .ico { transform: scale(1.15) rotate(-8deg); }
+.card__go b { display: block; font-size: 14.5px; font-weight: 800; }
+.card__go small { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
 /* compactos (topo e contato) */
-.minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 560px; }
-/* 5 itens: o último ocupa a linha inteira */
+.minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 560px; perspective: 900px; }
 .mini:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .mini {
-  display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 6px 12px 6px 6px; border-radius: 16px;
+  display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 14px; border-radius: 16px;
   font-weight: 700; font-size: 15px; line-height: 1.2; color: var(--ink);
   background: rgba(14, 22, 17, 0.82); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13);
   transition: background-color 0.3s, box-shadow 0.4s var(--ease);
 }
-.mini img { width: 56px; height: 56px; flex: none; border-radius: 11px; object-fit: cover; }
+.mini .ico { width: 22px; height: 22px; color: var(--green); }
+.mini small { display: block; margin-top: 3px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .mini:hover { background: rgba(16, 48, 28, 0.92); box-shadow: inset 0 0 0 1px var(--green), 0 14px 30px -14px var(--green-glow); }
 
 /* ---------- CENA 3D (fundo) ---------- */
@@ -385,10 +399,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; m
   .hero__inner { grid-template-columns: 1fr; }
   .hero__visual { justify-self: center; max-width: 440px; margin-top: 10px; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cards .card, .cards .card:nth-child(4) { grid-column: auto; }
+  .cards .card, .cards .card:nth-child(5) { grid-column: auto; }
   .cards .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .card:last-child:nth-child(odd) .tile__img { aspect-ratio: 2 / 1; }
-  .card:last-child:nth-child(odd) .tile__img img { object-position: top; }
   .about__inner { grid-template-columns: 1fr; }
   .about__photo { position: relative; top: 0; max-width: 460px; }
   .final__inner { grid-template-columns: 1fr; }
@@ -405,15 +417,18 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; m
   .float-card--b .big { font-size: 26px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stats div:last-child { grid-column: span 2; }
-  .cards { gap: 12px; }
-  .card { border-radius: 20px; }
-  .tile__body { padding: 14px 14px 16px; gap: 6px; }
-  .tile h3 { font-size: 14px; }
-  .tile p { display: none; }
-  .tile__go { font-size: 13px; gap: 6px; }
+  .cards { gap: 10px; }
+  .cards .card { border-radius: 18px; padding: 16px 14px 14px; }
+  .card h3 { font-size: 14px; }
+  .card p { display: none; }
+  .card__go { gap: 8px; padding-top: 8px; }
+  .card__go > .ico { width: 22px; height: 22px; }
+  .card__go b { font-size: 13px; }
+  .card__go small { font-size: 12.5px; }
   .minis { gap: 8px; }
-  .mini { gap: 10px; min-height: 60px; font-size: 14px; }
-  .mini img { width: 48px; height: 48px; }
+  .mini { gap: 10px; min-height: 60px; padding: 10px; font-size: 14px; }
+  .intro__hint { bottom: 78px; }
+  .intro__skip { left: 0; right: 0; bottom: 14px; text-align: center; }
   .intro__tag { letter-spacing: 0.25em; }
   .wa-float { width: 54px; height: 54px; right: 16px; bottom: 16px; }
 }

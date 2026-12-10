@@ -31,11 +31,11 @@
 
   <!-- NAV -->
   <header class="nav" id="nav">
-    <a href="#inicio" class="nav__brand" aria-label="Auge Digital — início">
+    <a href="#topo" class="nav__brand" aria-label="Auge Digital — início">
       <span class="logo-crop"><img src="assets/logo-auge.png" alt="Auge Digital" /></span>
     </a>
     <nav class="nav__links" id="navLinks" aria-label="Principal">
-      <a href="#inicio">Início</a>
+      <a href="#topo">Início</a>
       <a href="#servicos">Serviços</a>
       <a href="#portfolio">Portfólio</a>
       <a href="#ia">Geração com IA</a>
@@ -56,8 +56,9 @@
   </svg>
 
   <main>
-    <!-- INTRO: logo gigante que desfoca ao rolar -->
+    <!-- INTRO: logo desfoca, a câmera entra no escritório, no gabinete e no processador -->
     <section class="intro" id="topo" aria-label="Auge Digital">
+      <canvas class="intro__trip" id="trip" aria-hidden="true"></canvas>
       <div class="intro__bgfx"><div class="intro__glow"></div><div class="intro__grid"></div></div>
       <div class="intro__logo">
         <div class="intro__logo-inner">
@@ -67,6 +68,63 @@
       <div class="intro__ui">
         <p class="intro__tag">Kekeu Delux <i></i> CEO &amp; Fundador</p>
         <div class="intro__hint" aria-hidden="true"><span>Role para entrar</span><b></b></div>
+      </div>
+      <a class="intro__skip" href="#servicos">Ir direto para os serviços</a>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="services" id="servicos">
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow">Serviços</span>
+          <h2>O que eu posso <em>fazer por você</em></h2>
+          <p>Toque no que você precisa e peça seu orçamento direto no meu WhatsApp.</p>
+        </header>
+
+        <div class="cards">
+          <a class="card" data-wa="identidade" href="#contato">
+            <span class="card__glow" aria-hidden="true"></span>
+            <h3>Identidade visual</h3>
+            <p>Logo, cores, tipografia e peças para sua marca ser reconhecida em qualquer tela.</p>
+            <span class="card__go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span><b>Pedir orçamento</b><small data-wa-number>—</small></span></span>
+          </a>
+          <a class="card" data-wa="artistas" href="#contato">
+            <span class="card__glow" aria-hidden="true"></span>
+            <h3>Identidade visual para artistas</h3>
+            <p>Logo, capas e artes de divulgação com a cara do seu som e do seu show.</p>
+            <span class="card__go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span><b>Pedir orçamento</b><small data-wa-number>—</small></span></span>
+          </a>
+          <a class="card" data-wa="midiakit" href="#contato">
+            <span class="card__glow" aria-hidden="true"></span>
+            <h3>Mídia kit</h3>
+            <p>Apresentação profissional com seus números, público e formatos para fechar parcerias.</p>
+            <span class="card__go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span><b>Pedir orçamento</b><small data-wa-number>—</small></span></span>
+          </a>
+          <a class="card" data-wa="landing" href="#contato">
+            <span class="card__glow" aria-hidden="true"></span>
+            <h3>Landing page</h3>
+            <p>Uma página feita para apresentar sua oferta e levar o visitante ao contato.</p>
+            <span class="card__go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span><b>Pedir orçamento</b><small data-wa-number>—</small></span></span>
+          </a>
+          <a class="card" data-wa="mentoria" href="#contato">
+            <span class="card__glow" aria-hidden="true"></span>
+            <h3>Mentoria IA</h3>
+            <p>Aprenda a criar imagens, vídeos e textos com inteligência artificial.</p>
+            <span class="card__go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span><b>Pedir orçamento</b><small data-wa-number>—</small></span></span>
+          </a>
+          <a class="card" data-wa="studio" href="#contato">
+            <span class="card__glow" aria-hidden="true"></span>
+            <h3>Auge Studio</h3>
+            <p>Uma selfie vira ensaio profissional com inteligência artificial.</p>
+            <span class="card__go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span><b>Pedir orçamento</b><small data-wa-number>—</small></span></span>
+          </a>
+          <a class="card" data-wa="contato" href="#contato">
+            <span class="card__glow" aria-hidden="true"></span>
+            <h3>Outro projeto</h3>
+            <p>Tem outra ideia em mente? Me chame e conte o que você precisa.</p>
+            <span class="card__go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span><b>Pedir orçamento</b><small data-wa-number>—</small></span></span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -81,11 +139,13 @@
           <h1 class="hero__title" data-split>Sua marca no <em>auge</em> do digital.</h1>
           <p class="hero__lead" data-reveal>Identidade visual, motion design, branding e <strong>inteligência artificial</strong> para empresas, artistas e empreendedores que querem ser lembrados.</p>
           <div class="minis" data-reveal-group>
-            <a class="mini" data-wa="identidade" href="#contato"><img src="assets/botoes/identidade-mini.webp" alt="" width="240" height="240" /><span>Identidade visual</span></a>
-            <a class="mini" data-wa="landing" href="#contato"><img src="assets/botoes/landing-mini.webp" alt="" width="240" height="240" /><span>Landing page</span></a>
-            <a class="mini" data-wa="mentoria" href="#contato"><img src="assets/botoes/mentoria-mini.webp" alt="" width="240" height="240" /><span>Mentoria IA</span></a>
-            <a class="mini" href="https://auge-studio-sigma.vercel.app" target="_blank" rel="noopener"><img src="assets/botoes/studio-mini.webp" alt="" width="240" height="240" /><span>Auge Studio</span></a>
-            <a class="mini" data-wa="contato" href="#contato"><img src="assets/botoes/contato-mini.webp" alt="" width="240" height="240" /><span>Contato</span></a>
+            <a class="mini" data-wa="identidade" href="#contato"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Identidade visual<small data-wa-number>—</small></span></a>
+            <a class="mini" data-wa="artistas" href="#contato"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Identidade visual para artistas<small data-wa-number>—</small></span></a>
+            <a class="mini" data-wa="midiakit" href="#contato"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Mídia kit<small data-wa-number>—</small></span></a>
+            <a class="mini" data-wa="landing" href="#contato"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Landing page<small data-wa-number>—</small></span></a>
+            <a class="mini" data-wa="mentoria" href="#contato"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Mentoria IA<small data-wa-number>—</small></span></a>
+            <a class="mini" data-wa="studio" href="#contato"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Auge Studio<small data-wa-number>—</small></span></a>
+            <a class="mini" data-wa="contato" href="#contato"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Outro projeto<small data-wa-number>—</small></span></a>
           </div>
           <p class="hero__note" data-reveal>Atendimento direto pelo WhatsApp <span data-wa-number>—</span></p>
         </div>
@@ -125,69 +185,6 @@
         <div class="marquee__track">
           <span>Identidade visual</span><i>✦</i><span>Motion design</span><i>✦</i><span>Branding</span><i>✦</i><span>Inteligência artificial</span><i>✦</i><span>Marketing</span><i>✦</i><span>Tecnologia</span><i>✦</i>
           <span>Identidade visual</span><i>✦</i><span>Motion design</span><i>✦</i><span>Branding</span><i>✦</i><span>Inteligência artificial</span><i>✦</i><span>Marketing</span><i>✦</i><span>Tecnologia</span><i>✦</i>
-        </div>
-      </div>
-    </section>
-
-    <!-- SERVIÇOS -->
-    <section class="services" id="servicos">
-      <div class="container">
-        <header class="section-head">
-          <span class="eyebrow" data-reveal>Serviços</span>
-          <h2 data-split>O que eu posso <em>fazer por você</em></h2>
-          <p data-reveal>Toque no que você precisa. Sem formulário, direto ao ponto.</p>
-        </header>
-
-        <div class="cards">
-          <a class="card tile" data-wa="identidade" href="#contato">
-            <span class="tile__img"><img src="assets/botoes/identidade.webp" alt="" width="960" height="720" loading="lazy" /></span>
-            <span class="tile__body">
-              <span class="card__glow" aria-hidden="true"></span>
-              <h3>Identidade visual</h3>
-              <p>Logo, cores, tipografia e peças que fazem sua marca ser reconhecida em qualquer tela.</p>
-              <span class="tile__go">Pedir agora <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></span>
-            </span>
-          </a>
-
-          <a class="card tile" data-wa="landing" href="#contato">
-            <span class="tile__img"><img src="assets/botoes/landing.webp" alt="" width="960" height="720" loading="lazy" /></span>
-            <span class="tile__body">
-              <span class="card__glow" aria-hidden="true"></span>
-              <h3>Landing page</h3>
-              <p>Uma página feita para apresentar sua oferta e levar o visitante direto ao contato.</p>
-              <span class="tile__go">Pedir agora <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></span>
-            </span>
-          </a>
-
-          <a class="card tile" data-wa="mentoria" href="#contato">
-            <span class="tile__img"><img src="assets/botoes/mentoria.webp" alt="" width="960" height="720" loading="lazy" /></span>
-            <span class="tile__body">
-              <span class="card__glow" aria-hidden="true"></span>
-              <h3>Mentoria IA</h3>
-              <p>Aprenda a criar imagens, vídeos e textos com inteligência artificial, com acompanhamento meu.</p>
-              <span class="tile__go">Falar da mentoria <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></span>
-            </span>
-          </a>
-
-          <a class="card tile" href="https://auge-studio-sigma.vercel.app" target="_blank" rel="noopener">
-            <span class="tile__img"><img src="assets/botoes/studio.webp" alt="" width="960" height="720" loading="lazy" /></span>
-            <span class="tile__body">
-              <span class="card__glow" aria-hidden="true"></span>
-              <h3>Auge Studio</h3>
-              <p>Transforme uma selfie em um ensaio profissional com inteligência artificial.</p>
-              <span class="tile__go">Acessar o Studio <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-            </span>
-          </a>
-
-          <a class="card tile" data-wa="contato" href="#contato">
-            <span class="tile__img"><img src="assets/botoes/contato.webp" alt="" width="960" height="720" loading="lazy" /></span>
-            <span class="tile__body">
-              <span class="card__glow" aria-hidden="true"></span>
-              <h3>Contato</h3>
-              <p>Tem outro projeto em mente? Me chame e conte o que você precisa.</p>
-              <span class="tile__go">Chamar agora <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></span>
-            </span>
-          </a>
         </div>
       </div>
     </section>
@@ -275,11 +272,13 @@
           <p data-reveal>Fale comigo agora no WhatsApp ou escolha por onde começar:</p>
           <a class="final__number" data-wa="contato" href="#contato" data-reveal><span data-wa-number>—</span></a>
           <div class="minis" data-reveal-group>
-            <a class="mini" data-wa="identidade" href="#contato"><img src="assets/botoes/identidade-mini.webp" alt="" width="240" height="240" /><span>Identidade visual</span></a>
-            <a class="mini" data-wa="landing" href="#contato"><img src="assets/botoes/landing-mini.webp" alt="" width="240" height="240" /><span>Landing page</span></a>
-            <a class="mini" data-wa="mentoria" href="#contato"><img src="assets/botoes/mentoria-mini.webp" alt="" width="240" height="240" /><span>Mentoria IA</span></a>
-            <a class="mini" href="https://auge-studio-sigma.vercel.app" target="_blank" rel="noopener"><img src="assets/botoes/studio-mini.webp" alt="" width="240" height="240" /><span>Auge Studio</span></a>
-            <a class="mini" data-wa="contato" href="#contato"><img src="assets/botoes/contato-mini.webp" alt="" width="240" height="240" /><span>Contato</span></a>
+            <a class="mini" data-wa="identidade" href="#contato"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Identidade visual<small data-wa-number>—</small></span></a>
+            <a class="mini" data-wa="artistas" href="#contato"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Identidade visual para artistas<small data-wa-number>—</small></span></a>
+            <a class="mini" data-wa="midiakit" href="#contato"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Mídia kit<small data-wa-number>—</small></span></a>
+            <a class="mini" data-wa="landing" href="#contato"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Landing page<small data-wa-number>—</small></span></a>
+            <a class="mini" data-wa="mentoria" href="#contato"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Mentoria IA<small data-wa-number>—</small></span></a>
+            <a class="mini" data-wa="studio" href="#contato"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Auge Studio<small data-wa-number>—</small></span></a>
+            <a class="mini" data-wa="contato" href="#contato"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Outro projeto<small data-wa-number>—</small></span></a>
           </div>
         </div>
       </div>
@@ -305,6 +304,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
   <script src="js/portfolio.js"></script>
+  <script src="js/jornada.js"></script>
   <script src="js/main.js"></script>
   <script src="js/scene3d.js"></script>
 </body>
