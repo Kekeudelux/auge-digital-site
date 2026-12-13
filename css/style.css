@@ -177,11 +177,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; m
   position: absolute; z-index: 3; left: var(--gutter); bottom: 30px; padding: 12px 0; font-size: 14px; font-weight: 600; color: var(--ink);
   text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 5px; text-shadow: 0 1px 8px #000;
 }
-.has-trip .intro { z-index: 5; }
+.has-trip .intro { z-index: 5; pointer-events: none; }
+.has-trip .intro__skip { pointer-events: auto; }
 .has-trip .trip { display: block; }
 .has-trip .intro__grid { display: none; }
 .has-trip .intro__glow { opacity: 0.35; }
-.has-trip .intro.is-through { pointer-events: none; visibility: hidden; }
+.has-trip .intro.is-through { visibility: hidden; }
 /* os serviços esperam atrás da cena: ela some e os botões já estão na tela */
 .has-trip .services { margin-top: -100vh; margin-top: -100svh; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
 
