@@ -6,10 +6,13 @@
 const WHATSAPP_NUMBER = '5574988711490';
 
 const WA_MESSAGES = {
-  identidade: 'Olá, Kekeu! Vim pelo site e quero uma IDENTIDADE VISUAL para minha marca.',
-  contato: 'Olá, Kekeu! Vim pelo site da Auge Digital e gostaria de falar com você.',
-  landing: 'Olá, Kekeu! Vim pelo site e quero uma LANDING PAGE para o meu negócio.',
-  mentoria: 'Olá, Kekeu! Quero saber mais sobre a mentoria COMO APRENDER IA.',
+  identidade: 'Olá, Kekeu! Vim pelo site e quero um orçamento de IDENTIDADE VISUAL para minha marca.',
+  artistas: 'Olá, Kekeu! Vim pelo site e quero um orçamento de IDENTIDADE VISUAL PARA ARTISTAS.',
+  midiakit: 'Olá, Kekeu! Vim pelo site e quero um orçamento de MÍDIA KIT.',
+  landing: 'Olá, Kekeu! Vim pelo site e quero um orçamento de LANDING PAGE para o meu negócio.',
+  mentoria: 'Olá, Kekeu! Vim pelo site e quero saber valores da MENTORIA IA.',
+  studio: 'Olá, Kekeu! Vim pelo site e quero um orçamento de ensaio com IA no AUGE STUDIO.',
+  contato: 'Olá, Kekeu! Vim pelo site da Auge Digital e quero um orçamento.',
 };
 
 /* ---------- WhatsApp ---------- */
@@ -74,6 +77,10 @@ document.querySelectorAll('#navLinks a').forEach((a) =>
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(pointer: fine)').matches;
 
+  // A jornada em fotos só entra com animação liberada
+  const trip = !reduce;
+  if (trip) document.documentElement.classList.add('has-trip');
+
   // Rolagem fluida
   let lenis = null;
   if (window.Lenis && !reduce) {
@@ -107,7 +114,7 @@ document.querySelectorAll('#navLinks a').forEach((a) =>
     },
   });
   // link ativo
-  ['inicio', 'servicos', 'portfolio', 'ia', 'sobre', 'contato'].forEach((id) => {
+  ['topo', 'servicos', 'portfolio', 'ia', 'sobre', 'contato'].forEach((id) => {
     const link = document.querySelector(`.nav__links a[href="#${id}"]`);
     ScrollTrigger.create({
       trigger: '#' + id, start: 'top 50%', end: 'bottom 50%',
@@ -126,13 +133,54 @@ document.querySelectorAll('#navLinks a').forEach((a) =>
     .from('.intro__hint', { opacity: 0, y: 16, duration: 1 }, 1)
     .from('.nav > *', { y: -30, opacity: 0, duration: 1.2, stagger: 0.1 }, 0.8);
 
-  /* ---- INTRO: ao rolar, a logo cresce, desfoca e some ---- */
-  gsap.timeline({
-    scrollTrigger: { trigger: '.intro', start: 'top top', end: '+=110%', scrub: 1, pin: true, anticipatePin: 1 },
-  })
-    .to('.intro__logo', { scale: 1.7, filter: 'blur(36px)', opacity: 0, ease: 'power2.in' }, 0)
-    .to('.intro__ui', { opacity: 0, y: -60, filter: 'blur(10px)', ease: 'none', duration: 0.5 }, 0)
-    .to('.intro__bgfx', { opacity: 0.25, scale: 1.3, ease: 'none' }, 0);
+  /* ---- Botões: chegam do fundo da cena, desfocados, e param nítidos ---- */
+  const arrive = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } })
+    .from('.services .section-head > *', { z: -500, scale: 0.7, opacity: 0, filter: 'blur(18px)', duration: 1.3, stagger: 0.07 }, 0)
+    .from('.card', {
+      z: -1500, rotationX: 35, rotationY: (i) => [28, 10, -10, -28, 22, 0, -22][i] || 0, opacity: 0, filter: 'blur(26px)',
+      duration: 1.7, stagger: { each: 0.07, from: 'center' },
+    }, 0.1);
+
+  if (trip) {
+    /* ---- INTRO: logo > escritório > gabinete > processador > botões ---- */
+    const introEl = document.querySelector('.intro');
+    const arriveIf = (p) => p > 0.94 && arrive.play();
+    const sync = (self) => introEl.classList.toggle('is-through', self.progress > 0.998);
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: '.intro', start: 'top top', end: () => '+=' + window.innerHeight * (window.innerWidth < 760 ? 4.2 : 5.2),
+        scrub: 0.8, pin: true, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: sync, onRefresh: sync,
+      },
+      onUpdate() { arriveIf(this.progress()); },
+    });
+    // cada foto: chega desfocada, a câmera avança nela e ela se desfaz na próxima
+    const shotEls = gsap.utils.toArray('.trip__shot');
+    const win = [[0.03, 0.3], [0.26, 0.5], [0.46, 0.68], [0.64, 0.84], [0.8, 0.97]];
+    shotEls.forEach((el, i) => {
+      const [a, b] = win[i], fade = 0.05;
+      tl.fromTo(el, { opacity: 0, filter: 'blur(18px)', scale: i ? 1.0 : 1.04 }, { opacity: 1, filter: 'blur(0px)', duration: fade + 0.02 }, a)
+        .to(el, { scale: i === 4 ? 4.2 : 2.3, ease: 'power1.in', duration: b - a }, a)
+        .to(el, { opacity: i === 4 ? 1 : 0, filter: 'blur(16px)', duration: fade }, b - fade);
+    });
+    tl.to('.trip__flash', { opacity: 1, duration: 0.05 }, 0.9)
+      .to(shotEls[4], { opacity: 0, duration: 0.04 }, 0.93)
+      .to('.intro__logo', { scale: 2.4, filter: 'blur(30px)', opacity: 0, ease: 'power2.in', duration: 0.13 }, 0)
+      .to('.intro__ui', { opacity: 0, y: -60, duration: 0.06 }, 0)
+      .to('.intro__bgfx', { opacity: 0, duration: 0.14 }, 0)
+      .to('#webgl', { opacity: 0, duration: 0.08 }, 0)
+      .to('.intro__skip', { autoAlpha: 0, duration: 0.05 }, 0.8)
+      .to('.intro', { opacity: 0, duration: 0.06 }, 0.94)
+      .to('#webgl', { opacity: 1, duration: 0.04 }, 0.96);
+  } else {
+    ScrollTrigger.create({ trigger: '.services', start: 'top 70%', onEnter: () => arrive.play() });
+    gsap.timeline({
+      scrollTrigger: { trigger: '.intro', start: 'top top', end: '+=110%', scrub: 1, pin: true, anticipatePin: 1 },
+    })
+      .to('.intro__logo', { scale: 1.7, filter: 'blur(36px)', opacity: 0, ease: 'power2.in' }, 0)
+      .to('.intro__ui', { opacity: 0, y: -60, filter: 'blur(10px)', ease: 'none', duration: 0.5 }, 0)
+      .to('.intro__bgfx', { opacity: 0.25, scale: 1.3, ease: 'none' }, 0);
+  }
 
   /* ---- Títulos: letras entram com desfoque ---- */
   document.querySelectorAll('[data-split]').forEach((el) => {
@@ -154,7 +202,14 @@ document.querySelectorAll('#navLinks a').forEach((a) =>
     gsap.from(el, { y: 40, opacity: 0, filter: 'blur(10px)', duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
   });
   gsap.utils.toArray('[data-reveal-group]').forEach((group) => {
-    gsap.from(group.children, { y: 30, opacity: 0, scale: 0.94, filter: 'blur(8px)', duration: 1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: group, start: 'top 90%' } });
+    gsap.from(group.children, { z: -500, opacity: 0, filter: 'blur(16px)', duration: 1.2, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: group, start: 'top 90%' } });
+  });
+  /* ---- Botões compactos: entram um a um, de baixo, girando e desfocados ---- */
+  gsap.utils.toArray('.minis').forEach((group) => {
+    const items = group.querySelectorAll('.mini');
+    gsap.timeline({ scrollTrigger: { trigger: group, start: 'top 88%' } })
+      .from(items, { y: 46, rotationX: -75, transformOrigin: '50% 100%', opacity: 0, filter: 'blur(12px)', duration: 1.1, ease: 'expo.out', stagger: 0.08 })
+      .add(() => items.forEach((el, i) => setTimeout(() => { el.classList.add('is-in'); setTimeout(() => el.classList.remove('is-in'), 900); }, i * 80)), 0.35);
   });
 
   /* ---- HERO: foto e cards ---- */
@@ -200,10 +255,6 @@ document.querySelectorAll('#navLinks a').forEach((a) =>
   gsap.from('.band', { clipPath: 'inset(0% 50% 0% 50%)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: '.band', start: 'top 85%' } });
 
   /* ---- Serviços: cards em 3D ---- */
-  gsap.from('.card', {
-    y: 140, rotateX: 28, opacity: 0, filter: 'blur(12px)', duration: 1.4, ease: 'expo.out', stagger: 0.14,
-    scrollTrigger: { trigger: '.cards', start: 'top 85%' },
-  });
   if (finePointer) {
     document.querySelectorAll('.card').forEach((card) => {
       const rx = gsap.quickTo(card, 'rotationX', { duration: 0.6, ease: 'power3' });

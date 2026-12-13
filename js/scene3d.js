@@ -21,8 +21,8 @@
 
   const GREEN = 0x22e06e, DEEP = 0x0c9a42;
   const add = THREE.AdditiveBlending;
-  const lineMat = (o = 0.5, c = GREEN) => new THREE.MeshBasicMaterial({ color: c, wireframe: true, transparent: true, opacity: o, blending: add, depthWrite: false });
-  const pointMat = (s, o = 0.9, c = GREEN) => new THREE.PointsMaterial({ color: c, size: s, transparent: true, opacity: o, blending: add, depthWrite: false, sizeAttenuation: true });
+  const lineMat = (o = 0.5, c = GREEN) => new THREE.MeshBasicMaterial({ color: c, wireframe: true, transparent: true, opacity: o * 0.55, blending: add, depthWrite: false });
+  const pointMat = (s, o = 0.9, c = GREEN) => new THREE.PointsMaterial({ color: c, size: s, transparent: true, opacity: o * 0.6, blending: add, depthWrite: false, sizeAttenuation: true });
 
   /* ---------- atores (um por aba) ---------- */
   const actors = {};
@@ -57,11 +57,11 @@
   {
     const g = new THREE.Group();
     [2.4, 1.9, 1.4].forEach((r, i) => {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.03, 8, 120), new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.55 - i * 0.1, blending: add, depthWrite: false }));
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.03, 8, 120), new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.22 - i * 0.04, blending: add, depthWrite: false }));
       ring.name = 'ring' + i;
       g.add(ring);
     });
-    g.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.6, 0), lineMat(0.7)));
+    g.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.6, 0), lineMat(0.15)));
     actor('servicos', g);
   }
   // PORTFÓLIO — grade ondulada (piso digital)
@@ -80,7 +80,7 @@
   {
     const g = new THREE.Group();
     g.add(new THREE.Points(new THREE.SphereGeometry(2.2, 48, 32), pointMat(0.035, 0.8)));
-    const eq = new THREE.Mesh(new THREE.TorusGeometry(2.9, 0.015, 6, 160), new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.6, blending: add, depthWrite: false }));
+    const eq = new THREE.Mesh(new THREE.TorusGeometry(2.9, 0.015, 6, 160), new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.3, blending: add, depthWrite: false }));
     eq.rotation.x = Math.PI / 2.3;
     g.add(eq);
     actor('sobre', g);
@@ -89,7 +89,7 @@
   {
     const g = new THREE.Group();
     for (let i = 0; i < 14; i++) {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.02, 6, 6), new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.5, blending: add, depthWrite: false }));
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.02, 6, 6), new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.16, blending: add, depthWrite: false }));
       ring.position.z = -i * 1.4;
       ring.rotation.z = i * 0.12;
       ring.name = 'tunnel';
@@ -108,7 +108,7 @@
   }
   const dustGeo = new THREE.BufferGeometry();
   dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
-  const dust = new THREE.Points(dustGeo, pointMat(0.035, 0.5));
+  const dust = new THREE.Points(dustGeo, pointMat(0.03, 0.3, 0xffffff));
   scene.add(dust);
 
   /* ---------- posição de cada ator na tela (desktop x mobile) ---------- */
