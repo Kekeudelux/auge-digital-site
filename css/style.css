@@ -64,14 +64,10 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   min-height: 100vh; min-height: 100svh; padding: 72px 0 var(--dock-space);
   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
 }
-.bio__photo {
-  width: auto; height: min(66svh, 118vw); max-width: 100%; object-fit: cover;
-  -webkit-mask: linear-gradient(#000 62%, transparent 97%), linear-gradient(90deg, transparent, #000 18% 82%, transparent), linear-gradient(transparent, #000 10%);
-  -webkit-mask-composite: source-in;
-  mask: linear-gradient(#000 62%, transparent 97%), linear-gradient(90deg, transparent, #000 18% 82%, transparent), linear-gradient(transparent, #000 10%);
-  mask-composite: intersect;
-}
-.bio h1 { position: relative; margin-top: clamp(-84px, -9svh, -40px); font-size: clamp(3.25rem, 9vw, 8rem); }
+/* a foto fica num quadrado com o mesmo aro dos botões */
+.metal.metal--photo { --r: 40px; margin: 0; width: min(54svh, 84vw); height: auto; aspect-ratio: 1; flex: none; }
+.metal.metal--photo img { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: cover; object-position: 50% 30%; border-radius: calc(var(--r) - 3px); }
+.bio h1 { position: relative; margin-top: 32px; font-size: clamp(3.25rem, min(7.5vw, 13svh), 7rem); }
 .bio__role { margin-top: 18px; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.25rem); }
 .bio__text { max-width: 1040px; margin: 0 auto; padding: 48px 0 0; }
 .bio__lead { font-size: clamp(1.5rem, 3.1vw, 2.5rem); line-height: 1.22; letter-spacing: -0.025em; text-wrap: pretty; }
@@ -109,8 +105,8 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 @keyframes ripple { from { transform: translate(-50%, -50%) scale(0); opacity: 0.6; } to { transform: translate(-50%, -50%) scale(8); opacity: 0; } }
 .metal__label { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 0 26px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
 .metal:hover { color: #fff; }
-.metal:active { transform: translateY(1px) scale(0.98); }
-.metal:active .metal__face { box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6); }
+a.metal:active { transform: translateY(1px) scale(0.98); }
+a.metal:active .metal__face { box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6); }
 .metal--round { min-width: 0; width: 112px; height: 112px; }
 .metal--round .metal__label { padding: 0; }
 .metal--round .ico { width: 46px; height: 46px; }
@@ -127,7 +123,7 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .metal--tile { --r: 30px; --m: 0; min-width: 0; width: var(--size); height: var(--size); font-size: 18px; transform-origin: 50% 100%; transform: translateY(calc(var(--m) * -14px)) scale(calc(1 + var(--m) * 0.07)); }
 .metal--tile .metal__label { flex-direction: column; gap: 22px; padding: 0 12px; line-height: 1.2; }
 .metal--tile .ico { width: 44px; height: 44px; }
-.metal--tile:active { transform: scale(0.98); }
+a.metal--tile:active { transform: scale(0.98); }
 
 /* ---------- doca flutuante ---------- */
 .dock {
@@ -157,6 +153,16 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 }
 .dock__item:focus-visible .dock__tip { opacity: 1; transform: translate(-50%, 0); }
 @media (hover: hover) { .dock__item:hover .dock__tip { opacity: 1; transform: translate(-50%, 0); } }
+
+/* ---------- entrada: do desfoque ao nítido, conforme a página desce ---------- */
+.anim [data-in]:not(.is-in), .anim [data-words]:not(.is-in) .w { opacity: 0; }
+.anim .is-in[data-in] { animation: enter 1.2s var(--ease) var(--d, 0s) backwards; }
+.anim .tray.is-in[data-in] { animation: enter 1.2s var(--ease) backwards, float 6s ease-in-out infinite alternate; }
+.w { display: inline-block; }
+.anim .is-in .w { animation: enter 1.1s var(--ease) calc(var(--i) * var(--step, 70ms)) backwards; }
+.anim .intro__logo { animation: enter 1.6s var(--ease) backwards; }
+.anim .intro__logo .logo-crop { opacity: calc(1 - var(--out, 0)); filter: blur(calc(var(--out, 0) * 28px)); scale: calc(1 + var(--out, 0) * 0.08); }
+@keyframes enter { from { opacity: 0; filter: blur(22px); translate: 0 44px; } to { opacity: 1; filter: blur(0); translate: 0 0; } }
 
 /* ---------- telas menores ---------- */
 @media (max-width: 760px) {

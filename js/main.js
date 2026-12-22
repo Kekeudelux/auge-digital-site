@@ -58,7 +58,7 @@ const metalObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.metal').forEach((el) => {
   metalObserver.observe(el);
-  if (reduceMotion) return;
+  if (reduceMotion || el.tagName !== 'A') return;
   const layer = document.createElement('span');
   layer.className = 'metal__ripples';
   layer.setAttribute('aria-hidden', 'true');
@@ -87,6 +87,39 @@ document.querySelectorAll('[data-dock]').forEach((dock) => {
   });
   dock.addEventListener('pointerleave', () => items.forEach((it) => it.style.setProperty('--m', 0)));
 });
+
+/* ---------- Entradas: textos e elementos saem do desfoque ao descer ---------- */
+if (document.documentElement.classList.contains('anim')) {
+  document.querySelectorAll('[data-words]').forEach((el) => {
+    const words = el.textContent.trim().split(/\s+/);
+    el.style.setProperty('--step', words.length > 12 ? '28ms' : '80ms');
+    el.replaceChildren(...words.flatMap((word, i) => {
+      const w = document.createElement('span');
+      w.className = 'w';
+      w.style.setProperty('--i', i);
+      w.textContent = word;
+      return i ? [' ', w] : [w];
+    }));
+  });
+  // vizinhos entram um depois do outro
+  document.querySelectorAll('.links, .tray, .bio__cols').forEach((group) =>
+    group.querySelectorAll(':scope > [data-in]').forEach((el, i) => el.style.setProperty('--d', i * 0.12 + 's')));
+
+  const enter = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) e.target.classList.add('is-in');
+      // voltou para baixo da tela: pode entrar de novo na próxima descida
+      else if (e.boundingClientRect.top >= window.innerHeight) e.target.classList.remove('is-in');
+    });
+  }, { threshold: [0, 0.15] });
+  document.querySelectorAll('[data-in], [data-words]').forEach((el) => enter.observe(el));
+
+  // a logo da abertura se desfoca conforme a página desce
+  const logo = document.querySelector('.intro__logo');
+  const fade = () => logo.style.setProperty('--out', Math.min(window.scrollY / (window.innerHeight * 0.6), 1).toFixed(3));
+  window.addEventListener('scroll', fade, { passive: true });
+  fade();
+}
 
 /* ---------- Seção ativa ---------- */
 const sections = document.querySelectorAll('main > section');
