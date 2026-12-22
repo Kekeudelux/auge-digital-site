@@ -56,23 +56,24 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
 /* ---------- abertura ---------- */
 .intro { height: 100vh; height: 100svh; display: grid; place-items: center; }
-.intro__logo { width: min(84vw, 1020px); }
+.intro__logo { position: relative; width: min(84vw, 1020px); aspect-ratio: 565 / 176; }
+.intro__letters { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+canvas.letter { position: absolute; }
 
-/* ---------- biografia ---------- */
-.bio { padding: 0 var(--gutter); }
-.bio__screen {
-  min-height: 100vh; min-height: 100svh; padding: 72px 0 var(--dock-space);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+/* ---------- biografia: texto à esquerda, foto ao lado ---------- */
+.bio {
+  max-width: 1240px; margin: 0 auto; padding: 120px var(--gutter) 60px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr); column-gap: clamp(40px, 6vw, 96px); align-items: start;
 }
-/* a foto fica num quadrado com o mesmo aro dos botões */
-.metal.metal--photo { --r: 40px; margin: 0; width: min(54svh, 84vw); height: auto; aspect-ratio: 1; flex: none; }
+.bio__text { grid-area: 1 / 1; text-align: left; }
+/* a foto acompanha a leitura, num quadrado com o mesmo aro dos botões */
+.metal.metal--photo { --r: 40px; grid-area: 1 / 2; position: sticky; top: calc(50vh - min(20vw, 230px) - 20px); margin: 0; width: 100%; height: auto; aspect-ratio: 1; }
 .metal.metal--photo img { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: cover; object-position: 50% 30%; border-radius: calc(var(--r) - 3px); }
-.bio h1 { position: relative; margin-top: 32px; font-size: clamp(3.25rem, min(7.5vw, 13svh), 7rem); }
-.bio__role { margin-top: 18px; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.25rem); }
-.bio__text { max-width: 1040px; margin: 0 auto; padding: 48px 0 0; }
-.bio__lead { font-size: clamp(1.5rem, 3.1vw, 2.5rem); line-height: 1.22; letter-spacing: -0.025em; text-wrap: pretty; }
-.bio__cols { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px 56px; color: #b8b8b8; }
-.bio blockquote { margin-top: 72px; padding-top: 32px; border-top: 1px solid var(--line); font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; }
+.bio h1 { font-size: clamp(3.25rem, 7vw, 6rem); margin-left: -0.04em; }
+.bio__role { margin-top: 16px; color: var(--muted); font-size: 1.125rem; }
+.bio__lead { margin-top: 40px; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.28; letter-spacing: -0.02em; text-wrap: pretty; }
+.bio__cols { margin-top: 32px; display: grid; gap: 20px; color: #b8b8b8; text-wrap: pretty; }
+.bio blockquote { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.3; letter-spacing: -0.02em; text-wrap: pretty; }
 
 /* ---------- blocos ---------- */
 .block {
@@ -110,6 +111,37 @@ a.metal:active .metal__face { box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6); }
 .metal--round { min-width: 0; width: 112px; height: 112px; }
 .metal--round .metal__label { padding: 0; }
 .metal--round .ico { width: 46px; height: 46px; }
+
+/* ---------- motions e artes, no mesmo quadrado de metal ---------- */
+.block--works { justify-content: flex-start; }
+.works { width: 100%; max-width: 1240px; margin-top: 56px; --n: 5; --gap: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.metal.work { --r: 26px; min-width: 0; flex: none; width: calc((100% - (var(--n) - 1) * var(--gap)) / var(--n) - 0.1px); height: auto; aspect-ratio: 9 / 16; padding: 0; border: 0; background: none; cursor: pointer; }
+.work__rim { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; border-radius: var(--r); background: conic-gradient(from 40deg, #f5f5f5, #4a4a4a, #d9d9d9, #2b2b2b, #fafafa, #5c5c5c, #f5f5f5); }
+.work:nth-child(even) .work__rim { transform: scaleX(-1); }
+.work__media, .work__fill { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); max-width: none; object-fit: cover; border-radius: calc(var(--r) - 3px); background: #0b0b0b; }
+.work__fill { filter: blur(18px) brightness(0.45); clip-path: inset(0 round calc(var(--r) - 3px)); }
+.work__media--whole { object-fit: contain; background: none; }
+/* fotos dos artistas: --p vai de 0 a 1 com a rolagem */
+.artists { --n: 3; --gap: 20px; width: 100%; max-width: 1080px; margin: 56px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.artists li { flex: none; width: calc((100% - (var(--n) - 1) * var(--gap)) / var(--n) - 0.1px); }
+.metal.artist { --r: 32px; display: flex; margin: 0; min-width: 0; width: 100%; height: auto; aspect-ratio: 1; transition: none; opacity: var(--p, 1); filter: blur(calc((1 - var(--p, 1)) * 22px)); transform: translateY(calc((1 - var(--p, 1)) * 60px)); }
+.metal.artist.is-sharp { filter: none; transform: none; }
+.artists li:nth-child(even) .work__rim { transform: scaleX(-1); }
+.artist .work__media { filter: grayscale(1); }
+.artist figcaption { position: absolute; inset: auto 3px 3px; display: grid; gap: 2px; padding: 72px 22px 20px; text-align: left; border-radius: 0 0 calc(var(--r) - 3px) calc(var(--r) - 3px); background: linear-gradient(transparent, rgba(0, 0, 0, 0.88)); color: #fff; }
+.artist strong { font-size: clamp(1.125rem, 1.8vw, 1.5rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
+.artist figcaption span { color: #d0d0d0; font-size: 1rem; }
+
+.metal.work:hover { transform: translateY(-6px); }
+.metal.work:active { transform: scale(0.98); }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+.viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 20px; border: 0; background: rgba(0, 0, 0, 0.88); color: #fff; }
+.viewer[open] { display: grid; place-items: center; }
+.viewer::backdrop { background: none; }
+.viewer__stage > * { display: block; max-width: calc(100vw - 40px); max-height: calc(100dvh - 40px); border-radius: 22px; animation: enter 0.7s var(--ease) backwards; }
+.viewer__stage video { height: calc(100dvh - 40px); aspect-ratio: 9 / 16; object-fit: contain; background: #000; }
+.viewer__close { position: fixed; top: 18px; right: 18px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: #161616; color: #fff; cursor: pointer; }
 
 /* ---------- serviços em doca ---------- */
 .tray {
@@ -160,14 +192,27 @@ a.metal--tile:active { transform: scale(0.98); }
 .anim .tray.is-in[data-in] { animation: enter 1.2s var(--ease) backwards, float 6s ease-in-out infinite alternate; }
 .w { display: inline-block; }
 .anim .is-in .w { animation: enter 1.1s var(--ease) calc(var(--i) * var(--step, 70ms)) backwards; }
-.anim .intro__logo { animation: enter 1.6s var(--ease) backwards; }
-.anim .intro__logo .logo-crop { opacity: calc(1 - var(--out, 0)); filter: blur(calc(var(--out, 0) * 28px)); scale: calc(1 + var(--out, 0) * 0.08); }
+/* a logo surge letra por letra, com desfoque gaussiano */
+.anim .letter { animation: letter 1.5s var(--ease) calc(0.25s + var(--d)) backwards; }
+@keyframes letter { from { opacity: 0; filter: blur(30px); translate: 0 24px; scale: 1.12; } to { opacity: 1; filter: blur(0); translate: 0 0; scale: 1; } }
+.anim .intro__letters { opacity: calc(1 - var(--out, 0)); filter: blur(calc(var(--out, 0) * 28px)); scale: calc(1 + var(--out, 0) * 0.08); }
 @keyframes enter { from { opacity: 0; filter: blur(22px); translate: 0 44px; } to { opacity: 1; filter: blur(0); translate: 0 0; } }
 
 /* ---------- telas menores ---------- */
+@media (max-width: 1000px) {
+  .works { --n: 3; }
+}
 @media (max-width: 760px) {
+  .bio { grid-template-columns: minmax(0, 1fr); row-gap: 32px; padding-top: 88px; }
+  .bio__text, .metal.metal--photo { grid-area: auto; }
+  .metal.metal--photo { position: relative; top: 0; }
+  .works { --n: 2; --gap: 12px; margin-top: 40px; }
+  .metal.work { --r: 22px; }
+  .artists { --n: 2; --gap: 12px; margin-top: 40px; }
+  .metal.artist { --r: 22px; }
+  .artist figcaption { padding: 48px 14px 13px; }
+  .artist figcaption span { font-size: 0.875rem; }
   body { font-size: 16px; }
-  .bio__cols { grid-template-columns: 1fr; gap: 22px; margin-top: 40px; }
   .links { width: 100%; max-width: 340px; flex-direction: column; margin-top: 44px; }
   .links .metal { width: 100%; }
   .tray { --size: min(38vw, 190px); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 14px; border-radius: 40px; margin-top: 40px; }
